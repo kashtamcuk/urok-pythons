@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Вхід / Реєстрація</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #a5d6a7, #388e3c);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; }
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #1e5020;
+    }
+    button {
+      background-color: #1e5020;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover { background-color: #567f57; }
+    .msg { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>👤 Вхід або Реєстрація</h2>
+
+  <input type="text" id="username" placeholder="Ім’я користувача">
+  <input type="password" id="password" placeholder="Пароль">
+
+  <button onclick="register()">Зареєструватися</button>
+  <button onclick="login()">Увійти</button>
+
+  <div id="message" class="msg"></div>
+
+  <script>
+    // Реєстрація нового користувача
+    function register() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (!user || !pass) {
+        document.getElementById('message').textContent = "Заповни всі поля!";
+        return;
+      }
+      if (localStorage.getItem("user_" + user)) {
+        document.getElementById('message').textContent = "Такий користувач вже існує!";
+      } else {
+        localStorage.setItem("user_" + user, pass);
+        localStorage.setItem("loggedUser", user);
+
+        // Очистити досягнення для нового акаунта
+        for (let key in localStorage) {
+          if (key.startsWith("lesson") || key.startsWith("level2_lesson")) {
+            localStorage.removeItem(key);
+          }
+        }
+
+        document.getElementById('message').textContent = "✅ Реєстрація успішна! Тепер увійди.";
+      }
+    }
+
+    // Вхід існуючого користувача
+    function login() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const savedPass = localStorage.getItem("user_" + user);
+
+      if (savedPass && savedPass === pass) {
+        localStorage.setItem("loggedUser", user);
+        document.getElementById('message').textContent = "✅ Вхід успішний!";
+        // Перехід на головне меню (заміни на свій файл меню)
+        window.location.href = "menu.html";
+      } else {
+        document.getElementById('message').textContent = "❌ Невірний логін або пароль!";
+      }
+    }
+  </script>
+
+</body>
+</html>
